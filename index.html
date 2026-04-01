@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вступний інструктаж — Заклад освіти</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Geologica:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --blue: #1565c0;
+    --blue-mid: #1976d2;
+    --sky: #42a5f5;
+    --accent: #f9a825;
+    --danger: #e53935;
+    --success: #2e7d32;
+    --success-light: #43a047;
+    --bg: #f0f4f8;
+    --card: #ffffff;
+    --text: #1a2332;
+    --muted: #5a6a7e;
+    --border: #d0dce8;
+    --radius: 14px;
+    --shadow: 0 4px 24px rgba(13,27,42,0.10);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Geologica', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ─── HERO ─────────────────────────────────── */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #1a3558 60%, #1565c0 100%);
+    color: #fff;
+    padding: 60px 24px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(249,168,37,0.18);
+    border: 1px solid rgba(249,168,37,0.5);
+    color: var(--accent);
+    font-family: 'Unbounded', sans-serif;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 6px 18px; border-radius: 50px;
+    margin-bottom: 22px;
+  }
+  .hero h1 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(22px, 5vw, 40px);
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 14px;
+    letter-spacing: -0.5px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p {
+    font-size: 17px; color: rgba(255,255,255,0.78);
+    max-width: 620px; margin: 0 auto 28px;
+  }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 18px;
+    font-size: 13px; color: rgba(255,255,255,0.6);
+  }
+  .hero-meta span { display: flex; align-items: center; gap: 6px; }
+
+  /* ─── NAV ───────────────────────────────────── */
+  .nav-tabs {
+    background: var(--navy);
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 0; padding: 0 16px;
+    position: sticky; top: 0; z-index: 100;
+    border-bottom: 2px solid rgba(255,255,255,0.08);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+  .nav-btn {
+    background: none; border: none; cursor: pointer;
+    color: rgba(255,255,255,0.55);
+    font-family: 'Geologica', sans-serif;
+    font-size: 13px; font-weight: 500;
+    padding: 15px 16px; white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: all .2s;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .nav-btn:hover { color: #fff; background: rgba(255,255,255,0.06); }
+  .nav-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* ─── MAIN CONTENT ──────────────────────────── */
+  main { max-width: 900px; margin: 0 auto; padding: 36px 20px 60px; }
+
+  section { display: none; }
+  section.active { display: block; animation: fadeIn .35s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── CARDS ─────────────────────────────────── */
+  .section-header {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 26px;
+  }
+  .section-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 20px; font-weight: 700;
+    color: var(--navy); line-height: 1.3;
+  }
+  .section-header p { font-size: 14px; color: var(--muted); margin-top: 2px; }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    border-left: 5px solid var(--blue);
+  }
+  .card.fire  { border-left-color: #e53935; }
+  .card.elec  { border-left-color: #f9a825; }
+  .card.aid   { border-left-color: #2e7d32; }
+  .card.life  { border-left-color: #7b1fa2; }
+
+  .card h3 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 14px; font-weight: 700;
+    color: var(--navy); margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card ul { padding-left: 18px; }
+  .card ul li { margin-bottom: 6px; font-size: 15px; }
+
+  .alert-box {
+    border-radius: 10px; padding: 14px 18px;
+    font-size: 14px; font-weight: 500;
+    display: flex; align-items: flex-start; gap: 10px;
+    margin: 14px 0;
+  }
+  .alert-box.warn { background: #fff8e1; border: 1px solid #ffe082; color: #7a5600; }
+  .alert-box.danger { background: #ffebee; border: 1px solid #ef9a9a; color: #8b0000; }
+  .alert-box.info { background: #e3f2fd; border: 1px solid #90caf9; color: #0d47a1; }
+  .alert-box.ok { background: #e8f5e9; border: 1px solid #a5d6a7; color: #1b5e20; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media(max-width:620px){ .two-col { grid-template-columns: 1fr; } }
+
+  .step-list { counter-reset: step; }
+  .step-list li {
+    counter-increment: step;
+    list-style: none;
+    display: flex; gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 14px;
+    font-size: 15px;
+  }
+  .step-list li::before {
+    content: counter(step);
+    min-width: 30px; height: 30px;
+    background: var(--blue); color: #fff;
+    border-radius: 50%; display: flex;
+    align-items: center; justify-content: center;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 12px; font-weight: 700; flex-shrink: 0;
+  }
+
+  .tag {
+    display: inline-block;
+    background: #e3f2fd; color: var(--blue);
+    border-radius: 6px; padding: 3px 10px;
+    font-size: 12px; font-weight: 600;
+    margin: 3px 2px;
+  }
+  .tag.red { background: #ffebee; color: #c62828; }
+  .tag.green { background: #e8f5e9; color: #2e7d32; }
+  .tag.yellow { background: #fff8e1; color: #7a5600; }
+  .tag.purple { background: #f3e5f5; color: #6a1b9a; }
+
+  /* ─── TEST ──────────────────────────────────── */
+  #test-section { display: none; }
+  #test-section.active { display: block; }
+
+  .test-progress {
+    background: var(--card); border-radius: 12px;
+    padding: 18px 24px; margin-bottom: 24px;
+    box-shadow: var(--shadow);
+    display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  }
+  .progress-bar-wrap { flex: 1; min-width: 160px; }
+  .progress-bar-bg { background: var(--border); border-radius: 6px; height: 10px; overflow: hidden; }
+  .progress-bar-fill {
+    height: 100%; border-radius: 6px;
+    background: linear-gradient(90deg, var(--blue), var(--sky));
+    transition: width .4s ease;
+  }
+  .progress-text { font-size: 13px; color: var(--muted); margin-top: 5px; }
+  .score-badge {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px; font-weight: 700;
+    background: var(--navy); color: #fff;
+    padding: 6px 16px; border-radius: 8px;
+    white-space: nowrap;
+  }
+
+  .question-card {
+    background: var(--card); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 28px;
+    margin-bottom: 16px;
+    border-top: 4px solid var(--blue-mid);
+    transition: border-color .3s;
+  }
+  .question-card.answered.correct { border-top-color: var(--success-light); }
+  .question-card.answered.wrong   { border-top-color: var(--danger); }
+
+  .q-meta {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 14px;
+  }
+  .q-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 11px; font-weight: 700;
+    background: var(--blue); color: #fff;
+    padding: 4px 10px; border-radius: 6px;
+  }
+  .q-category {
+    font-size: 11px; color: var(--muted);
+    background: var(--bg); padding: 3px 10px;
+    border-radius: 6px; font-weight: 500;
+  }
+
+  .q-text {
+    font-size: 16px; font-weight: 500;
+    color: var(--text); margin-bottom: 18px;
+    line-height: 1.6;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 10px; }
+
+  .opt-btn {
+    width: 100%; text-align: left;
+    padding: 13px 18px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: var(--bg);
+    font-family: 'Geologica', sans-serif;
+    font-size: 15px; color: var(--text);
+    cursor: pointer;
+    transition: all .2s;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--sky); background: #e3f2fd;
+  }
+  .opt-btn:disabled { cursor: default; }
+  .opt-btn.correct {
+    border-color: var(--success-light);
+    background: #e8f5e9; color: var(--success);
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    border-color: var(--danger);
+    background: #ffebee; color: var(--danger);
+    font-weight: 600;
+  }
+  .opt-btn .opt-icon { font-size: 18px; flex-shrink: 0; }
+
+  .q-explanation {
+    margin-top: 14px; padding: 12px 16px;
+    background: #f0f7ff; border-radius: 8px;
+    font-size: 14px; color: #1a4070;
+    border-left: 4px solid var(--blue);
+    display: none;
+  }
+  .q-explanation.show { display: block; }
+
+  /* result screen */
+  .result-screen {
+    display: none; text-align: center;
+    background: var(--card); border-radius: 20px;
+    padding: 50px 30px; box-shadow: var(--shadow);
+  }
+  .result-screen.show { display: block; animation: fadeIn .5s ease; }
+  .result-emoji { font-size: 64px; margin-bottom: 16px; }
+  .result-score-big {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 52px; font-weight: 800;
+    color: var(--navy); line-height: 1;
+  }
+  .result-score-big span { color: var(--blue); }
+  .result-label { font-size: 20px; margin: 12px 0 8px; font-weight: 600; }
+  .result-desc { font-size: 15px; color: var(--muted); max-width: 420px; margin: 0 auto 28px; }
+  .btn-retry {
+    background: var(--blue); color: #fff;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px; font-weight: 700;
+    padding: 14px 36px; border-radius: 10px;
+    border: none; cursor: pointer;
+    transition: background .2s;
+  }
+  .btn-retry:hover { background: #0d47a1; }
+  .btn-start {
+    background: var(--blue); color: #fff;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px; font-weight: 700;
+    padding: 14px 32px; border-radius: 10px;
+    border: none; cursor: pointer;
+    margin-top: 20px; display: block; margin-left: auto; margin-right: auto;
+    transition: background .2s;
+  }
+  .btn-start:hover { background: #0d47a1; }
+
+  .questions-wrap { display: none; }
+  .questions-wrap.show { display: block; }
+
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+  th { background: var(--navy); color: #fff; padding: 10px 14px; text-align: left; font-weight: 600; }
+  td { padding: 9px 14px; border-bottom: 1px solid var(--border); }
+  tr:nth-child(even) td { background: #f7fafd; }
+
+  .divider { height: 1px; background: var(--border); margin: 24px 0; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🏫 Заклад освіти</div>
+  <h1>Вступний <span>інструктаж</span><br>з охорони праці та безпеки</h1>
+  <p>Обов'язковий інструктаж для всіх працівників і викладачів перед початком трудової діяльності</p>
+  <div class="hero-meta">
+    <span>📋 5 розділів</span>
+    <span>📝 25 тестових запитань</span>
+    <span>⏱ ~30 хвилин</span>
+    <span>✅ Прохідний бал: 70%</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav-tabs">
+  <button class="nav-btn active" onclick="showTab('охорона-праці')">⚙️ Охорона праці</button>
+  <button class="nav-btn" onclick="showTab('безпека-жд')">🛡️ Безпека ж/д</button>
+  <button class="nav-btn" onclick="showTab('пожежна')">🔥 Пожежна</button>
+  <button class="nav-btn" onclick="showTab('електро')">⚡ Електро</button>
+  <button class="nav-btn" onclick="showTab('перша-допомога')">🩺 Перша допомога</button>
+  <button class="nav-btn" onclick="showTab('тест')">📝 ТЕСТ</button>
+</nav>
+
+<main>
+
+<!-- ═══════════════════════════════════════════════════
+     1. ОХОРОНА ПРАЦІ
+═══════════════════════════════════════════════════ -->
+<section id="охорона-праці" class="active">
+  <div class="section-header">
+    <div class="section-icon" style="background:#e3f2fd">⚙️</div>
+    <div>
+      <h2>Охорона праці</h2>
+      <p>Загальні вимоги законодавства та правила безпечної роботи</p>
+    </div>
+  </div>
+
+  <div class="alert-box info">ℹ️ <span>Вступний інструктаж проводиться з усіма особами, що приймаються на роботу, незалежно від освіти, стажу та посади. Підставою є <strong>НПАОП 0.00-4.12-05</strong>.</span></div>
+
+  <div class="card">
+    <h3>⚖️ Законодавча база</h3>
+    <ul>
+      <li>Закон України «Про охорону праці» (зі змінами)</li>
+      <li>Кодекс законів про працю України</li>
+      <li>Правила охорони праці для закладів освіти</li>
+      <li>НПАОП 0.00-4.12-05 — Типове положення про навчання з охорони праці</li>
+    </ul>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>👤 Права працівника</h3>
+      <ul>
+        <li>Безпечні умови праці</li>
+        <li>Засоби індивідуального захисту</li>
+        <li>Відмова від небезпечної роботи</li>
+        <li>Відшкодування у разі ушкодження здоров'я</li>
+        <li>Соціальне страхування від НВВ</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>📋 Обов'язки працівника</h3>
+      <ul>
+        <li>Виконувати вимоги нормативних актів</li>
+        <li>Застосовувати ЗІЗ за призначенням</li>
+        <li>Негайно повідомляти про небезпеку</li>
+        <li>Проходити навчання та інструктажі</li>
+        <li>Не допускати сторонніх у небезпечні зони</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📆 Види інструктажів</h3>
+    <table>
+      <tr><th>Вид</th><th>Коли проводиться</th><th>Хто проводить</th></tr>
+      <tr><td>Вступний</td><td>При прийнятті на роботу</td><td>Спеціаліст з ОП</td></tr>
+      <tr><td>Первинний</td><td>До початку роботи на робочому місці</td><td>Безпосередній керівник</td></tr>
+      <tr><td>Повторний</td><td>Кожні 6 місяців (3 місяці — підвищений ризик)</td><td>Безпосередній керівник</td></tr>
+      <tr><td>Позаплановий</td><td>При зміні умов праці, НВВ</td><td>Керівник підрозділу</td></tr>
+      <tr><td>Цільовий</td><td>Перед разовою небезпечною роботою</td><td>Відповідальна особа</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>⚠️ Вимоги до організації робочого місця</h3>
+    <ul>
+      <li>Достатнє освітлення (не менше 300 лк для роботи з документами)</li>
+      <li>Нормований рівень шуму (не більше 55 дБА в офісних приміщеннях)</li>
+      <li>Температура повітря: +18…+23°C в холодний, +22…+28°C в теплий період</li>
+      <li>Вологість повітря: 40–60%</li>
+      <li>Ергономічне розташування меблів та обладнання</li>
+      <li>Вільний доступ до засобів пожежогасіння та аптечки</li>
+    </ul>
+  </div>
+
+  <div class="alert-box warn">⚠️ <span>Роботодавець зобов'язаний розслідувати кожен нещасний випадок на виробництві та скласти акт за формою Н-1 протягом 10 робочих днів.</span></div>
+
+  <div class="card">
+    <h3>🦺 Засоби індивідуального захисту (ЗІЗ)</h3>
+    <p style="margin-bottom:10px">Надаються безоплатно за нормами, затвердженими роботодавцем. До ЗІЗ належать:</p>
+    <span class="tag">Каски та захисні шоломи</span>
+    <span class="tag">Захисні окуляри</span>
+    <span class="tag">Рукавиці</span>
+    <span class="tag">Спецодяг</span>
+    <span class="tag">Захисне взуття</span>
+    <span class="tag">Маски / респіратори</span>
+    <span class="tag">Захисні навушники</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     2. БЕЗПЕКА ЖИТТЄДІЯЛЬНОСТІ
+═══════════════════════════════════════════════════ -->
+<section id="безпека-жд">
+  <div class="section-header">
+    <div class="section-icon" style="background:#f3e5f5">🛡️</div>
+    <div>
+      <h2>Безпека життєдіяльності</h2>
+      <p>Дії в надзвичайних ситуаціях та цивільний захист</p>
+    </div>
+  </div>
+
+  <div class="alert-box info">ℹ️ <span>Безпека життєдіяльності (БЖД) — наука про комфортне та безпечне перебування людини у навколишньому середовищі.</span></div>
+
+  <div class="card life">
+    <h3>🚨 Надзвичайні ситуації (НС)</h3>
+    <div class="two-col">
+      <div>
+        <strong>Природні НС:</strong>
+        <ul style="margin-top:8px">
+          <li>Землетруси, повені</li>
+          <li>Урагани, смерчі</li>
+          <li>Лісові та степові пожежі</li>
+          <li>Снігові замети, ожеледиця</li>
+        </ul>
+      </div>
+      <div>
+        <strong>Техногенні НС:</strong>
+        <ul style="margin-top:8px">
+          <li>Аварії на хімічних об'єктах</li>
+          <li>Радіаційні аварії</li>
+          <li>Вибухи, обвалення будівель</li>
+          <li>Авіа- та залізничні катастрофи</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card life">
+    <h3>🔔 Сигнал «Увага всім!»</h3>
+    <p style="margin-bottom:12px">Звуковий сигнал тривалістю <strong>3 хвилини</strong> — завиванням сирен. Дії:</p>
+    <ol class="step-list">
+      <li>Увімкнути радіо, телевізор або перевірити повідомлення у застосунку «Повітряна тривога»</li>
+      <li>Уважно прослухати повідомлення</li>
+      <li>Виконати вказівки органів влади та цивільного захисту</li>
+      <li>Передати інформацію сусідам</li>
+    </ol>
+  </div>
+
+  <div class="card life">
+    <h3>🏫 Дії в закладі освіти при НС</h3>
+    <ol class="step-list">
+      <li>Зберегти спокій, не допускати паніки</li>
+      <li>Повідомити адміністрацію та оголосити евакуацію</li>
+      <li>Провести евакуацію за планом, відомим усім працівникам</li>
+      <li>Зібратися у визначеному місці збору та провести перекличку</li>
+      <li>Надати першу допомогу постраждалим</li>
+      <li>Зв'язатися з ДСНС: <strong>101</strong>, поліція: <strong>102</strong>, ШМД: <strong>103</strong></li>
+    </ol>
+  </div>
+
+  <div class="two-col">
+    <div class="card life">
+      <h3>☢️ Дії при радіаційній небезпеці</h3>
+      <ul>
+        <li>Залишитися в приміщенні</li>
+        <li>Загерметизувати вікна і двері</li>
+        <li>Прийняти таблетки йодиду калію (за розпорядженням)</li>
+        <li>Не вживати продукти з відкритого ринку</li>
+      </ul>
+    </div>
+    <div class="card life">
+      <h3>💨 Дії при хімічній аварії</h3>
+      <ul>
+        <li>Надіти ватно-марлеву маску або респіратор</li>
+        <li>Евакуюватися перпендикулярно напряму вітру</li>
+        <li>Герметизувати приміщення (якщо залишаєтесь)</li>
+        <li>Повідомити ДСНС за номером 101</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card life">
+    <h3>🛡️ Цивільний захист та план евакуації</h3>
+    <ul>
+      <li>Кожен заклад зобов'язаний мати затверджений <strong>план евакуації</strong></li>
+      <li>Плани евакуації розміщуються на кожному поверсі та в усіх приміщеннях</li>
+      <li>Евакуаційні виходи позначаються зеленими знаками безпеки</li>
+      <li>Навчальні евакуації проводяться <strong>не рідше 2 разів на рік</strong></li>
+      <li>Відповідальний за евакуацію — керівник закладу або призначена особа</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     3. ПОЖЕЖНА БЕЗПЕКА
+═══════════════════════════════════════════════════ -->
+<section id="пожежна">
+  <div class="section-header">
+    <div class="section-icon" style="background:#ffebee">🔥</div>
+    <div>
+      <h2>Пожежна безпека</h2>
+      <p>Профілактика пожеж, засоби гасіння та дії при пожежі</p>
+    </div>
+  </div>
+
+  <div class="card fire">
+    <h3>🔥 Основні причини пожеж у закладах освіти</h3>
+    <div class="two-col">
+      <ul>
+        <li>Несправна електропроводка</li>
+        <li>Необережне поводження з вогнем</li>
+        <li>Куріння у невстановлених місцях</li>
+        <li>Залишення без нагляду нагрівальних приладів</li>
+      </ul>
+      <ul>
+        <li>Замикання електромережі</li>
+        <li>Підпал (умисний)</li>
+        <li>Несправне обладнання</li>
+        <li>Перевантаження електромережі</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card fire">
+    <h3>🚒 Дії при виявленні пожежі</h3>
+    <ol class="step-list">
+      <li>Негайно повідомити пожежну охорону за номером <strong>101</strong> (назвати адресу, що горить, своє ім'я)</li>
+      <li>Оголосити пожежну тривогу — натиснути кнопку ручного пожежного сповіщувача</li>
+      <li>Евакуювати людей згідно з планом евакуації (зачиняти двері, не замикаючи на ключ)</li>
+      <li>Вимкнути вентиляцію та електроустаткування</li>
+      <li>Розпочати гасіння у початковій стадії за наявності вогнегасника (якщо безпечно)</li>
+      <li>Зустріти пожежно-рятувальний підрозділ і вказати місце пожежі</li>
+    </ol>
+  </div>
+
+  <div class="alert-box danger">🚫 <span><strong>ЗАБОРОНЕНО:</strong> гасити водою електроустаткування під напругою; користуватися ліфтами під час пожежі; повертатися в палаючу будівлю; відкривати вікна (посилює тягу).</span></div>
+
+  <div class="two-col">
+    <div class="card fire">
+      <h3>🧯 Типи вогнегасників</h3>
+      <table>
+        <tr><th>Тип</th><th>Застосування</th></tr>
+        <tr><td>Порошковий (ВП)</td><td>Будь-які пожежі</td></tr>
+        <tr><td>Вуглекислотний (ВВК)</td><td>Електроустаткування</td></tr>
+        <tr><td>Піновий (ВХП)</td><td>ЛЗР, нафтопродукти</td></tr>
+        <tr><td>Водяний (ВВ)</td><td>Звичайні матеріали</td></tr>
+      </table>
+    </div>
+    <div class="card fire">
+      <h3>✅ Як користуватися вогнегасником</h3>
+      <ol class="step-list">
+        <li>Зірвати пломбу, вийняти запобіжну чеку</li>
+        <li>Направити сопло на основу полум'я</li>
+        <li>Натиснути на важіль (рукоятку)</li>
+        <li>Гасити зліва направо від себе</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card fire">
+    <h3>📌 Вимоги до пожежної безпеки приміщень</h3>
+    <ul>
+      <li>Евакуаційні виходи завжди вільні і не замкнені на ключ зсередини</li>
+      <li>Вогнегасники встановлені на видних, доступних місцях</li>
+      <li>Перевірка вогнегасників — <strong>1 раз на рік</strong></li>
+      <li>Паління дозволяється лише у спеціально відведених місцях</li>
+      <li>Горючі матеріали зберігаються окремо від джерел запалювання</li>
+      <li>Пожежна сигналізація перевіряється щоквартально</li>
+    </ul>
+  </div>
+
+  <div class="alert-box ok">✅ <span>Якщо задимлення — закрийте ніс і рот вологою тканиною і рухайтеся до виходу <strong>навпочіпки</strong>, оскільки чистіше повітря — внизу. Перевірте двері тильною стороною долоні — якщо гаряча, не відчиняйте!</span></div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     4. ЕЛЕКТРОБЕЗПЕКА
+═══════════════════════════════════════════════════ -->
+<section id="електро">
+  <div class="section-header">
+    <div class="section-icon" style="background:#fff8e1">⚡</div>
+    <div>
+      <h2>Електробезпека</h2>
+      <p>Безпечна робота з електрообладнанням та дії при ураженні струмом</p>
+    </div>
+  </div>
+
+  <div class="alert-box warn">⚠️ <span>Електричний струм є найбільш прихованою небезпекою, оскільки його неможливо побачити, почути чи відчути запах до моменту ураження.</span></div>
+
+  <div class="card elec">
+    <h3>⚡ Дія електричного струму на організм</h3>
+    <table>
+      <tr><th>Сила струму</th><th>Наслідки</th></tr>
+      <tr><td>0,5–1,5 мА</td><td>Ледве відчутне поколювання</td></tr>
+      <tr><td>2–10 мА</td><td>Больові відчуття, судоми</td></tr>
+      <tr><td>10–25 мА</td><td>Судоми, неможливо відпустити провід</td></tr>
+      <tr><td>50–80 мА</td><td>Фібриляція серця, зупинка дихання</td></tr>
+      <tr><td>>100 мА</td><td>Смерть</td></tr>
+    </table>
+    <p style="margin-top:10px;font-size:14px;color:var(--muted)">* Небезпечна напруга: понад <strong>42 В змінного</strong> або <strong>110 В постійного</strong> струму</p>
+  </div>
+
+  <div class="two-col">
+    <div class="card elec">
+      <h3>✅ Правила безпечної роботи</h3>
+      <ul>
+        <li>Не торкатися оголених проводів</li>
+        <li>Не використовувати пошкоджені вилки/розетки</li>
+        <li>Не перевантажувати мережу (подовжувачі)</li>
+        <li>Вимикати прилади після використання</li>
+        <li>Не проводити ремонт під напругою</li>
+        <li>Не використовувати саморобні прилади</li>
+      </ul>
+    </div>
+    <div class="card elec">
+      <h3>🔧 Ознаки несправності</h3>
+      <ul>
+        <li>Запах горілої ізоляції або пластику</li>
+        <li>Іскри, тріск з розеток або приладів</li>
+        <li>Нагрівання шнурів та розеток</li>
+        <li>Часте спрацювання автоматичних вимикачів</li>
+        <li>Поколювання при дотику до корпусу</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card elec">
+    <h3>🚨 Дії при ураженні електричним струмом</h3>
+    <ol class="step-list">
+      <li><strong>Не торкайтесь постраждалого голіруч!</strong> Вимкніть напругу (автомат, рубильник, вийміть вилку)</li>
+      <li>Якщо вимкнути неможливо — відтягніть постраждалого від джерела сухою мотузкою, дошкою, одягом</li>
+      <li>Перевірте свідомість — гукніть та стисніть трапецієподібний м'яз плеча</li>
+      <li>За відсутності дихання — розпочніть СЛР (30 натискань : 2 вдихи)</li>
+      <li>Викличте ШМД за номером <strong>103</strong></li>
+      <li>Накрийте опікові поверхні чистою тканиною (не знімайте одяг)</li>
+    </ol>
+  </div>
+
+  <div class="card elec">
+    <h3>🏷️ Групи допуску з електробезпеки</h3>
+    <table>
+      <tr><th>Група</th><th>Хто присвоює</th><th>Для кого</th></tr>
+      <tr><td>I</td><td>Відповідальний за ЕГ</td><td>Невиробничий персонал (усі, хто використовує ПК)</td></tr>
+      <tr><td>II</td><td>Комісія</td><td>Обслуговуючий персонал до 1000 В</td></tr>
+      <tr><td>III–V</td><td>Комісія Держенергонагляду</td><td>Технічний персонал</td></tr>
+    </table>
+    <div class="alert-box info" style="margin-top:12px">ℹ️ <span>Усі педагоги та офісні працівники зобов'язані мати <strong>I групу допуску</strong> з електробезпеки.</span></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     5. ПЕРША ДОПОМОГА
+═══════════════════════════════════════════════════ -->
+<section id="перша-допомога">
+  <div class="section-header">
+    <div class="section-icon" style="background:#e8f5e9">🩺</div>
+    <div>
+      <h2>Перша домедична допомога</h2>
+      <p>Базові навички надання допомоги до приїзду медичних служб</p>
+    </div>
+  </div>
+
+  <div class="alert-box ok">✅ <span>Перша домедична допомога (ПДД) — це дії, що виконуються до прибуття медичних служб з метою збереження життя та попередження ускладнень. ШМД: <strong>103</strong>.</span></div>
+
+  <div class="card aid">
+    <h3>🔴 Алгоритм дій при нещасному випадку (АВПП)</h3>
+    <ol class="step-list">
+      <li><strong>А — Аналіз ситуації:</strong> оцінити безпечність місця (не ставати ще одним постраждалим)</li>
+      <li><strong>В — Виклик ШМД:</strong> зателефонувати 103, описати ситуацію</li>
+      <li><strong>П — Постраждалий:</strong> оцінити стан (свідомість, дихання, пульс)</li>
+      <li><strong>П — Первинна допомога:</strong> виконати необхідні дії</li>
+    </ol>
+  </div>
+
+  <div class="two-col">
+    <div class="card aid">
+      <h3>💓 Серцево-легенева реанімація (СЛР)</h3>
+      <p style="margin-bottom:10px;font-size:14px">Показання: відсутність свідомості та нормального дихання</p>
+      <ol class="step-list">
+        <li>Покласти на тверду горизонтальну поверхню</li>
+        <li><strong>30 натискань</strong> на центр грудини (глибина 5–6 см, частота 100–120/хв)</li>
+        <li><strong>2 вдихи</strong> (закрити ніс, нахилити голову)</li>
+        <li>Продовжувати до приїзду ШМД або появи ознак життя</li>
+      </ol>
+    </div>
+    <div class="card aid">
+      <h3>🩸 Зупинка кровотечі</h3>
+      <ul>
+        <li><strong>Капілярна:</strong> промити, накласти стерильну пов'язку</li>
+        <li><strong>Венозна:</strong> тиснюча пов'язка, підняти кінцівку</li>
+        <li><strong>Артеріальна</strong> (яскраво-червона): джгут вище рани, записати час</li>
+        <li>Джгут — не більше <strong>1 год</strong> взимку, <strong>2 год</strong> влітку</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card aid">
+    <h3>🌡️ Теплові та хімічні ураження</h3>
+    <div class="two-col">
+      <div>
+        <strong>Опіки термічні:</strong>
+        <ul style="margin-top:8px">
+          <li>Охолодити прохолодною водою 10–20 хв</li>
+          <li>НЕ застосовувати олію, зубну пасту</li>
+          <li>Накрити чистою тканиною</li>
+          <li>НЕ проколювати пухирі</li>
+        </ul>
+      </div>
+      <div>
+        <strong>Опіки хімічні:</strong>
+        <ul style="margin-top:8px">
+          <li>Видалити одяг з ураженої ділянки</li>
+          <li>Змити водою 15–20 хвилин</li>
+          <li>НЕ нейтралізувати (кислоту лугом і навпаки)</li>
+          <li>Викликати ШМД</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card aid">
+      <h3>🦴 Переломи та вивихи</h3>
+      <ul>
+        <li>НЕ вправляти вивих самостійно</li>
+        <li>Іммобілізувати (зафіксувати) кінцівку шиною</li>
+        <li>Покласти холод до місця травми</li>
+        <li>При відкритому переломі — накрити рану</li>
+        <li>Не давати рухатися постраждалому без потреби</li>
+      </ul>
+    </div>
+    <div class="card aid">
+      <h3>😵 Непритомність та шок</h3>
+      <ul>
+        <li>Покласти, підняти ноги на 30–40 см</li>
+        <li>Забезпечити свіже повітря</li>
+        <li>Не давати питати рідину у несвідомому стані</li>
+        <li>При блювоті — повернути на бік</li>
+        <li>Спостерігати до приїзду ШМД</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card aid">
+    <h3>💊 Аптечка першої допомоги — обов'язковий склад</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">
+      <span class="tag green">Бинт стерильний</span>
+      <span class="tag green">Марля</span>
+      <span class="tag green">Джгут гумовий</span>
+      <span class="tag green">Лейкопластир</span>
+      <span class="tag green">Серветки гемостатичні</span>
+      <span class="tag green">Рукавиці нітрилові</span>
+      <span class="tag green">Ножиці</span>
+      <span class="tag green">Покривало ізотермічне</span>
+      <span class="tag green">Маска для ШВЛ</span>
+      <span class="tag green">Термометр</span>
+      <span class="tag green">Нашатирний спирт</span>
+      <span class="tag green">Активоване вугілля</span>
+    </div>
+    <div class="alert-box warn" style="margin-top:14px">⚠️ <span>Аптечка повинна перевірятися щомісяця. Прострочені медикаменти підлягають заміні. Відповідальний — призначена наказом особа.</span></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     ТЕСТ
+═══════════════════════════════════════════════════ -->
+<section id="тест" id="test-section">
+  <div class="section-header">
+    <div class="section-icon" style="background:#e8eaf6">📝</div>
+    <div>
+      <h2>Тестування знань</h2>
+      <p>25 запитань — прохідний бал 70% (18/25). Уважно прочитайте кожне питання.</p>
+    </div>
+  </div>
+
+  <div id="test-start-screen" class="result-screen show">
+    <div class="result-emoji">📋</div>
+    <div class="result-label">Готові до тестування?</div>
+    <p class="result-desc">Тест складається з 25 запитань з 5 розділів. Для успішного складання потрібно відповісти правильно на <strong>18 і більше</strong> запитань.</p>
+    <button class="btn-start" onclick="startTest()">Розпочати тест →</button>
+  </div>
+
+  <div id="test-progress" class="test-progress" style="display:none">
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill" style="width:0%"></div></div>
+      <div class="progress-text" id="progressText">Питання 0 з 25</div>
+    </div>
+    <div class="score-badge" id="scoreBadge">✓ 0 / ✗ 0</div>
+  </div>
+
+  <div id="questions-container" class="questions-wrap"></div>
+
+  <div id="result-screen" class="result-screen">
+    <div class="result-emoji" id="resultEmoji"></div>
+    <div class="result-score-big" id="resultScore"></div>
+    <div class="result-label" id="resultLabel"></div>
+    <p class="result-desc" id="resultDesc"></p>
+    <button class="btn-retry" onclick="retryTest()">🔄 Пройти ще раз</button>
+  </div>
+</section>
+
+</main>
+
+<script>
+// ─── NAV ────────────────────────────────────────
+function showTab(id) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+
+  const section = document.getElementById(id === 'тест' ? 'тест' : id);
+  if (section) section.classList.add('active');
+
+  event.currentTarget.classList.add('active');
+}
+
+// ─── QUESTIONS DATA ──────────────────────────────
+const questions = [
+  // ОХОРОНА ПРАЦІ
+  {
+    cat: "Охорона праці",
+    q: "Який нормативний документ регулює порядок проведення інструктажів з охорони праці в Україні?",
+    opts: ["КЗпП України", "НПАОП 0.00-4.12-05", "Закон про цивільний захист", "ДСН 3.3.6.037-99"],
+    ans: 1,
+    exp: "НПАОП 0.00-4.12-05 — «Типове положення про порядок проведення навчання і перевірки знань з питань охорони праці» — є основним нормативним документом, що регулює інструктажі."
+  },
+  {
+    cat: "Охорона праці",
+    q: "Хто проводить вступний інструктаж з охорони праці для нових працівників?",
+    opts: ["Безпосередній керівник", "Директор закладу", "Спеціаліст з охорони праці", "Представник профспілки"],
+    ans: 2,
+    exp: "Вступний інструктаж проводить спеціаліст з охорони праці (або особа, яка виконує ці функції) у кабінеті охорони праці або спеціально обладнаному приміщенні."
+  },
+  {
+    cat: "Охорона праці",
+    q: "Як часто проводиться повторний інструктаж для працівників зі звичайними умовами праці?",
+    opts: ["Щомісяця", "Щоквартально", "Кожні 6 місяців", "Щороку"],
+    ans: 2,
+    exp: "Повторний інструктаж проводиться не рідше 1 разу на 6 місяців (для підвищеної небезпеки — 1 раз на 3 місяці)."
+  },
+  {
+    cat: "Охорона праці",
+    q: "Яка температура повітря є нормативною для офісних приміщень у холодний період року?",
+    opts: ["+15…+17°C", "+18…+23°C", "+24…+27°C", "+25…+30°C"],
+    ans: 1,
+    exp: "Нормативна температура для офісних приміщень у холодний період складає +18…+23°C відповідно до ДСН 3.3.6.042-99."
+  },
+  {
+    cat: "Охорона праці",
+    q: "Що має право зробити працівник, якщо умови праці загрожують його здоров'ю?",
+    opts: ["Лише повідомити керівника", "Відмовитися від виконання роботи", "Самостійно усунути небезпеку", "Продовжити роботу, але скласти акт"],
+    ans: 1,
+    exp: "Відповідно до ст. 6 Закону України «Про охорону праці», працівник має право відмовитися від роботи в ситуації, яка становить загрозу його здоров'ю або життю."
+  },
+  // БЕЗПЕКА ЖИТТЄДІЯЛЬНОСТІ
+  {
+    cat: "Безпека життєдіяльності",
+    q: "Що означає звуковий сигнал «Увага всім!» — тривале завивання сирен?",
+    opts: ["Початок робочого дня", "Сигнал про надзвичайну ситуацію — необхідно слухати повідомлення", "Сигнал пожежної тривоги", "Технічна перевірка системи сповіщення"],
+    ans: 1,
+    exp: "Сигнал «Увага всім!» означає надзвичайну ситуацію. Необхідно увімкнути радіо або телебачення та уважно прослухати повідомлення."
+  },
+  {
+    cat: "Безпека життєдіяльності",
+    q: "Як часто мають проводитися навчальні евакуації у закладах освіти?",
+    opts: ["1 раз на рік", "2 рази на рік", "1 раз на місяць", "1 раз на 2 роки"],
+    ans: 1,
+    exp: "Відповідно до вимог пожежної безпеки та цивільного захисту, навчальні евакуації у закладах освіти проводяться не рідше 2 разів на рік."
+  },
+  {
+    cat: "Безпека життєдіяльності",
+    q: "Яких дій НЕ слід вживати при радіаційній небезпеці (сигнал цивільного захисту)?",
+    opts: ["Залишитися в приміщенні", "Загерметизувати вікна і двері", "Відкрити вікна для провітрювання", "Прийняти таблетки йодиду калію (за розпорядженням)"],
+    ans: 2,
+    exp: "При радіаційній небезпеці ЗАБОРОНЕНО відкривати вікна і двері. Навпаки, потрібно герметизувати приміщення для запобігання потраплянню радіоактивних частинок."
+  },
+  {
+    cat: "Безпека життєдіяльності",
+    q: "За яким номером телефону слід звертатися до ДСНС (Державна служба надзвичайних ситуацій)?",
+    opts: ["102", "101", "103", "104"],
+    ans: 1,
+    exp: "Номер ДСНС (пожежно-рятувальна служба) — 101. Поліція — 102, ШМД — 103, газова служба — 104."
+  },
+  {
+    cat: "Безпека життєдіяльності",
+    q: "Куди слід евакуюватися при хімічній аварії з викидом токсичних речовин?",
+    opts: ["У підвал будівлі", "На верхні поверхи", "Перпендикулярно напряму вітру", "Назустріч вітру"],
+    ans: 2,
+    exp: "При хімічній аварії необхідно евакуюватися перпендикулярно напряму вітру, щоб уникнути потрапляння у зону поширення токсичної хмари."
+  },
+  // ПОЖЕЖНА БЕЗПЕКА
+  {
+    cat: "Пожежна безпека",
+    q: "Яка перша дія при виявленні пожежі в закладі освіти?",
+    opts: ["Розпочати гасіння вогнегасником", "Повідомити пожежну охорону (101) та оголосити евакуацію", "Відкрити всі вікна", "Вимкнути електрику у щитку"],
+    ans: 1,
+    exp: "Першочергова дія — повідомити пожежну охорону за номером 101 та оголосити пожежну тривогу. Евакуація людей є пріоритетом над гасінням."
+  },
+  {
+    cat: "Пожежна безпека",
+    q: "Яким вогнегасником можна гасити електроустаткування під напругою?",
+    opts: ["Водяним (ВВ)", "Піновим (ВХП)", "Вуглекислотним (ВВК)", "Повітряно-пінним"],
+    ans: 2,
+    exp: "Вуглекислотний вогнегасник (ВВК) не проводить електричний струм і є безпечним для гасіння електроустаткування під напругою."
+  },
+  {
+    cat: "Пожежна безпека",
+    q: "Чому під час пожежі заборонено користуватися ліфтом?",
+    opts: ["Ліфт може зупинитися між поверхами при відключенні електроенергії", "Це займає багато часу", "Ліфт є власністю управляючої компанії", "Ліфт зарезервований для пожежників"],
+    ans: 0,
+    exp: "При пожежі може відключитися електроенергія, і ліфт зупиниться між поверхами, замурувавши людей. Крім того, ліфтова шахта є каналом поширення диму."
+  },
+  {
+    cat: "Пожежна безпека",
+    q: "Як часто слід перевіряти вогнегасники у закладі?",
+    opts: ["Щомісяця", "Щоквартально", "1 раз на рік", "1 раз на 3 роки"],
+    ans: 2,
+    exp: "Технічне обслуговування (перевірка) вогнегасників проводиться не рідше 1 разу на рік згідно з ДСТУ EN 3-7."
+  },
+  {
+    cat: "Пожежна безпека",
+    q: "Як правильно рухатися в задимленому коридорі?",
+    opts: ["Бігти прямо, швидко", "Повзти навпочіпки, прикривши ніс вологою тканиною", "Перебігати перебіжками вздовж стіни", "Рухатися тільки після надягання маски"],
+    ans: 1,
+    exp: "Концентрація токсичних газів і диму є найнижчою біля підлоги. Необхідно рухатися навпочіпки (або повзком), прикривши рот і ніс вологою тканиною."
+  },
+  // ЕЛЕКТРОБЕЗПЕКА
+  {
+    cat: "Електробезпека",
+    q: "Яка мінімальна сила змінного струму є небезпечною для людини?",
+    opts: ["0,1 мА", "1 мА", "10 мА", "100 мА"],
+    ans: 2,
+    exp: "Струм 10–25 мА вже спричиняє судоми та не дає можливості розтиснути руку (не відпустити провід). Однак вже з 0,5 мА людина відчуває подразнення."
+  },
+  {
+    cat: "Електробезпека",
+    q: "Яку групу допуску з електробезпеки зобов'язані мати всі педагоги та офісні працівники?",
+    opts: ["Групу I", "Групу II", "Групу III", "Групу IV"],
+    ans: 0,
+    exp: "Усі не електротехнічні працівники, які використовують електроприлади (комп'ютери, проєктори тощо), повинні мати I групу допуску з електробезпеки."
+  },
+  {
+    cat: "Електробезпека",
+    q: "Що слід зробити ПЕРШИМ при ураженні людини електричним струмом?",
+    opts: ["Надати першу допомогу, торкнувшись постраждалого", "Вимкнути струм (автомат, рубильник, вийняти вилку) і лише потім доторкнутися", "Вилити відро води", "Одразу розпочати СЛР"],
+    ans: 1,
+    exp: "Найперше — усунути дію струму (вимкнути вимикач/рубильник або вийняти вилку). Доторкуватися до постраждалого, поки він знаходиться під напругою, смертельно небезпечно!"
+  },
+  {
+    cat: "Електробезпека",
+    q: "Яка напруга вважається небезпечною для людини у звичайних умовах (без підвищеної вологості)?",
+    opts: ["Понад 12 В", "Понад 36 В", "Понад 42 В", "Понад 110 В"],
+    ans: 2,
+    exp: "Відповідно до НПАОП 0.00-1.32-01, безпечна напруга в звичайних умовах — до 42 В змінного струму. При підвищеній вологості — до 12 В."
+  },
+  {
+    cat: "Електробезпека",
+    q: "Що є ознакою несправності електроустаткування?",
+    opts: ["Легке гудіння трансформатора", "Нагрівання шнурів, запах горілої ізоляції, іскри з розеток", "Легкий нагрів корпусу ноутбука", "Яскраве світло ламп"],
+    ans: 1,
+    exp: "Нагрівання шнурів та розеток, запах горілої ізоляції (пластику), іскри та тріск з розеток — це критичні ознаки несправності, при яких обладнання необхідно негайно відключити."
+  },
+  // ПЕРША ДОПОМОГА
+  {
+    cat: "Перша допомога",
+    q: "Яке правильне співвідношення компресій та вдихів при проведенні СЛР для дорослого?",
+    opts: ["15 : 1", "30 : 2", "5 : 1", "10 : 2"],
+    ans: 1,
+    exp: "Міжнародні рекомендації (ERC, AHA) для дорослих: 30 компресій грудної клітки і 2 вдихи (30:2). Глибина натискань — 5–6 см, частота — 100–120/хв."
+  },
+  {
+    cat: "Перша допомога",
+    q: "Яка максимально допустима тривалість накладення джгута влітку?",
+    opts: ["30 хвилин", "1 година", "2 години", "3 години"],
+    ans: 2,
+    exp: "Влітку джгут можна накладати на строк до 2 годин, взимку — до 1 години. По закінченні строку необхідно розслабити джгут на 10–15 хвилин та за потреби накласти знову."
+  },
+  {
+    cat: "Перша допомога",
+    q: "Що категорично ЗАБОРОНЕНО робити при термічному опіку?",
+    opts: ["Охолоджувати водою 10–20 хвилин", "Накрити чистою тканиною", "Змащувати олією або зубною пастою", "Викликати ШМД"],
+    ans: 2,
+    exp: "Змащення опіку олією, кремом, зубною пастою, яєчним білком тощо — є грубою помилкою. Це створює плівку, що перешкоджає тепловіддачі та підвищує ризик інфекції."
+  },
+  {
+    cat: "Перша допомога",
+    q: "Як слід покласти постраждалого при непритомності (відсутня травма хребта)?",
+    opts: ["На спину з піднятою головою", "На живіт", "На спину з піднятими ногами на 30–40 см", "Посадити, спираючись на стіну"],
+    ans: 2,
+    exp: "При непритомності або шоці постраждалого кладуть на спину і піднімають ноги на 30–40 см — це покращує кровообіг мозку. При блювоті — повернути на бік."
+  },
+  {
+    cat: "Перша допомога",
+    q: "Якої дії НЕ слід робити при переломі кінцівки?",
+    opts: ["Іммобілізувати шиною", "Прикласти холод", "Вправити кістку самостійно", "Накрити відкриту рану чистою тканиною"],
+    ans: 2,
+    exp: "Самостійно вправляти перелом або вивих категорично заборонено — це може спричинити пошкодження судин, нервів та посилити травму. Необхідна кваліфікована медична допомога."
+  }
+];
+
+// ─── TEST LOGIC ──────────────────────────────────
+let answered = 0;
+let correct = 0;
+let wrong = 0;
+let testStarted = false;
+
+function startTest() {
+  testStarted = true;
+  document.getElementById('test-start-screen').classList.remove('show');
+  document.getElementById('test-progress').style.display = 'flex';
+  document.getElementById('questions-container').classList.add('show');
+
+  answered = 0; correct = 0; wrong = 0;
+  renderQuestions();
+  updateProgress();
+}
+
+function renderQuestions() {
+  const container = document.getElementById('questions-container');
+  container.innerHTML = '';
+
+  questions.forEach((q, i) => {
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    card.id = `q-${i}`;
+
+    const letters = ['А', 'Б', 'В', 'Г'];
+
+    card.innerHTML = `
+      <div class="q-meta">
+        <span class="q-num">№ ${i + 1}</span>
+        <span class="q-category">${q.cat}</span>
+      </div>
+      <div class="q-text">${q.q}</div>
+      <div class="options" id="opts-${i}">
+        ${q.opts.map((o, j) => `
+          <button class="opt-btn" onclick="selectAnswer(${i}, ${j})" id="opt-${i}-${j}">
+            <span class="opt-icon">${letters[j]}</span>
+            <span>${o}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div class="q-explanation" id="exp-${i}">${q.exp}</div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function selectAnswer(qIdx, optIdx) {
+  const card = document.getElementById(`q-${qIdx}`);
+  if (card.classList.contains('answered')) return;
+
+  card.classList.add('answered');
+  answered++;
+
+  const buttons = card.querySelectorAll('.opt-btn');
+  buttons.forEach(b => b.disabled = true);
+
+  const isCorrect = optIdx === questions[qIdx].ans;
+
+  if (isCorrect) {
+    correct++;
+    buttons[optIdx].classList.add('correct');
+    buttons[optIdx].querySelector('.opt-icon').textContent = '✓';
+    card.classList.add('correct');
+  } else {
+    wrong++;
+    buttons[optIdx].classList.add('wrong');
+    buttons[optIdx].querySelector('.opt-icon').textContent = '✗';
+    buttons[questions[qIdx].ans].classList.add('correct');
+    buttons[questions[qIdx].ans].querySelector('.opt-icon').textContent = '✓';
+    card.classList.add('wrong');
+  }
+
+  document.getElementById(`exp-${qIdx}`).classList.add('show');
+
+  updateProgress();
+
+  if (answered === questions.length) {
+    setTimeout(showResult, 600);
+  }
+}
+
+function updateProgress() {
+  const pct = Math.round((answered / questions.length) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `Відповіді: ${answered} з ${questions.length}`;
+  document.getElementById('scoreBadge').textContent = `✓ ${correct} / ✗ ${wrong}`;
+}
+
+function showResult() {
+  document.getElementById('questions-container').classList.remove('show');
+  document.getElementById('test-progress').style.display = 'none';
+
+  const pct = Math.round((correct / questions.length) * 100);
+  const passed = correct >= 18;
+
+  const rs = document.getElementById('result-screen');
+  document.getElementById('resultEmoji').textContent = passed ? '🎉' : '📚';
+  document.getElementById('resultScore').innerHTML = `<span>${correct}</span> / ${questions.length}`;
+  document.getElementById('resultLabel').textContent = passed ? 'Тест пройдено успішно!' : 'Тест не пройдено';
+  document.getElementById('resultDesc').innerHTML = passed
+    ? `Ви набрали <strong>${pct}%</strong> правильних відповідей. Вітаємо! Ви підтвердили знання з охорони праці та безпеки. Матеріали рекомендується повторити щорічно.`
+    : `Ви набрали лише <strong>${pct}%</strong> (потрібно мінімум 70% — 18 правильних відповідей). Будь ласка, повторіть навчальні матеріали та спробуйте ще раз.`;
+
+  rs.classList.add('show');
+}
+
+function retryTest() {
+  document.getElementById('result-screen').classList.remove('show');
+  startTest();
+}
+</script>
+</body>
+</html>
